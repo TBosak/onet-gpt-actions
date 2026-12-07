@@ -30,7 +30,10 @@
     "validate:providers": "bun scripts/validate-provider-boundaries.ts"
   },
   "dependencies": {
-    "hono": "4.12.31"
+    "@modelcontextprotocol/server": "2.3.1",
+    "agents": "0.35.0",
+    "hono": "4.12.31",
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@biomejs/biome": "2.5.5",
