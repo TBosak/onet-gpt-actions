@@ -128,7 +128,18 @@ async function invoke(
   const { confirm: _confirm, ...body } = args;
   try {
     if (entry.provider === "career") {
-      assertNoProhibitedParticipantData(body);
+      // CareerOneStop issues public license IDs such as 29-236291151, which can
+      // resemble phone numbers. Only exempt that exact provider-issued ID format.
+      if (
+        entry.name === "getCareerOneStopLicenseDetails" &&
+        typeof body.licenseId === "string" &&
+        /^\d{2}-\d{9}$/.test(body.licenseId)
+      ) {
+        const { licenseId: _publicLicenseId, ...rest } = body;
+        assertNoProhibitedParticipantData(rest);
+      } else {
+        assertNoProhibitedParticipantData(body);
+      }
       const client = new CareerOneStopClient({
         userId: env.CAREERONESTOP_USER_ID ?? "",
         apiToken: env.CAREERONESTOP_API_TOKEN ?? "",
