@@ -72,7 +72,7 @@ export class CareerOneStopClient {
       );
     }
     this.credentials = { userId, apiToken };
-    this.fetcher = options.fetcher ?? fetch;
+    this.fetcher = options.fetcher ?? ((input, init) => fetch(input, init));
     this.timeoutMs = options.timeoutMs ?? DEFAULT_TIMEOUT_MS;
     this.retries = options.retries ?? 1;
   }
