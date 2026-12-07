@@ -3,6 +3,7 @@
   "name": "onet-gpt-api",
   "main": "src/index.ts",
   "compatibility_date": "2026-07-23",
+  "compatibility_flags": ["nodejs_compat"],
   "workers_dev": true,
   "preview_urls": false,
   "d1_databases": [

@@ -1,6 +1,9 @@
 export interface Bindings {
   DB: D1Database;
   GPT_API_KEY?: string;
+  MCP_PORTAL_TOKEN?: string;
+  MCP_ENABLED_TOOLS?: string;
+  MCP_SMOKE_AUTH?: string;
   CAREERONESTOP_USER_ID?: string;
   CAREERONESTOP_API_TOKEN?: string;
 }

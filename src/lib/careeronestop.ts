@@ -1,3 +1,5 @@
+import mcpRegistry from "../mcp-tools.json";
+
 const API_ORIGIN = "https://api.careeronestop.org";
 const DEFAULT_TIMEOUT_MS = 8_000;
 const MAX_RESPONSE_BYTES = 1_048_576;
@@ -59,10 +61,7 @@ export class CareerOneStopClient {
   private readonly retries: number;
   private readonly credentials: CareerOneStopCredentials;
 
-  constructor(
-    credentials: CareerOneStopCredentials,
-    options: CareerOneStopClientOptions = {},
-  ) {
+  constructor(credentials: CareerOneStopCredentials, options: CareerOneStopClientOptions = {}) {
     const userId = credentials.userId.trim();
     const apiToken = credentials.apiToken.trim();
     if (!userId || !apiToken) {
@@ -129,9 +128,12 @@ export class CareerOneStopClient {
   }
 
   getTrainingProgram(programId: string): Promise<Record<string, unknown>> {
-    return this.get(`/v2/training/program/${segment(this.credentials.userId)}/${segment(programId)}`, {
-      enableMetaData: "true",
-    });
+    return this.get(
+      `/v2/training/program/${segment(this.credentials.userId)}/${segment(programId)}`,
+      {
+        enableMetaData: "true",
+      },
+    );
   }
 
   listLicenses(onetCode: string, state: string, limit = 10): Promise<Record<string, unknown>> {
@@ -166,11 +168,51 @@ export class CareerOneStopClient {
     );
   }
 
-  listStateResources(state: string, audience: string, limit = 10): Promise<Record<string, unknown>> {
+  listStateResources(
+    state: string,
+    audience: string,
+    limit = 10,
+  ): Promise<Record<string, unknown>> {
     return this.get(
       `/v1/stateresources/${segment(this.credentials.userId)}/${segment(state)}/${segment(audience)}/0/${limit}`,
       { enableMetaData: "true" },
     );
+  }
+
+  /** Named, fixed-route MCP reads. No caller-supplied URL or upstream identity is accepted. */
+  mcpLookup(name: string, args: Record<string, unknown>): Promise<Record<string, unknown>> {
+    const entry = mcpRegistry.find((item) => item.provider === "career" && item.name === name);
+    if (entry?.method !== "GET") {
+      throw new ProviderError(
+        502,
+        "provider_operation_not_allowed",
+        "Unsupported provider operation.",
+      );
+    }
+    const path = entry.path.replace(/\{([A-Za-z0-9]+)\}/g, (_match, key: string) => {
+      const value = key === "userId" ? this.credentials.userId : args[key];
+      if (typeof value !== "string" && typeof value !== "number") {
+        throw new ProviderError(502, "provider_invalid_parameter", "Invalid path parameter.");
+      }
+      const text = String(value).trim();
+      if (
+        !text ||
+        text === "." ||
+        text === ".." ||
+        /[/\\]/.test(text) ||
+        Array.from(text).some((char) => char.charCodeAt(0) < 32)
+      ) {
+        throw new ProviderError(502, "provider_invalid_parameter", "Invalid path parameter.");
+      }
+      return segment(text);
+    });
+    const query: Record<string, string> = {};
+    for (const key of entry.query) {
+      const value = args[key];
+      if (value !== undefined) query[key] = String(value);
+      else if (key === "enableMetaData") query[key] = "true";
+    }
+    return this.get(path, query);
   }
 
   private async get(path: string, query: Record<string, string>): Promise<Record<string, unknown>> {
@@ -186,6 +228,7 @@ export class CareerOneStopClient {
       try {
         const response = await this.fetcher(url, {
           method: "GET",
+          redirect: "manual",
           headers: {
             accept: "application/json",
             authorization: `Bearer ${this.credentials.apiToken}`,
@@ -216,21 +259,37 @@ export class CareerOneStopClient {
 
         const declared = Number(response.headers.get("content-length") ?? "0");
         if (Number.isFinite(declared) && declared > MAX_RESPONSE_BYTES) {
-          throw new ProviderError(502, "provider_response_too_large", "CareerOneStop returned an oversized response.");
+          throw new ProviderError(
+            502,
+            "provider_response_too_large",
+            "CareerOneStop returned an oversized response.",
+          );
         }
         const buffer = await response.arrayBuffer();
         if (buffer.byteLength > MAX_RESPONSE_BYTES) {
-          throw new ProviderError(502, "provider_response_too_large", "CareerOneStop returned an oversized response.");
+          throw new ProviderError(
+            502,
+            "provider_response_too_large",
+            "CareerOneStop returned an oversized response.",
+          );
         }
         const text = new TextDecoder().decode(buffer);
         let parsed: unknown;
         try {
           parsed = JSON.parse(text) as unknown;
         } catch {
-          throw new ProviderError(502, "provider_invalid_response", "CareerOneStop returned invalid JSON.");
+          throw new ProviderError(
+            502,
+            "provider_invalid_response",
+            "CareerOneStop returned invalid JSON.",
+          );
         }
         if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
-          throw new ProviderError(502, "provider_invalid_response", "CareerOneStop returned an invalid JSON object.");
+          throw new ProviderError(
+            502,
+            "provider_invalid_response",
+            "CareerOneStop returned an invalid JSON object.",
+          );
         }
         return sanitizeValue(parsed) as Record<string, unknown>;
       } catch (error) {
@@ -241,7 +300,11 @@ export class CareerOneStopClient {
             await backoff(attempt);
             continue;
           }
-          throw new ProviderError(504, "provider_timeout", "CareerOneStop did not respond before the timeout.");
+          throw new ProviderError(
+            504,
+            "provider_timeout",
+            "CareerOneStop did not respond before the timeout.",
+          );
         }
         if (attempt < this.retries) {
           await backoff(attempt);
@@ -258,13 +321,20 @@ export class CareerOneStopClient {
         ...details,
       }),
     );
-    throw new ProviderError(503, "provider_unavailable", "CareerOneStop could not be reached.", details);
+    throw new ProviderError(
+      503,
+      "provider_unavailable",
+      "CareerOneStop could not be reached.",
+      details,
+    );
   }
 }
 
 export function sanitizeText(value: string, maxLength = MAX_TEXT_LENGTH): string {
   const withoutMarkup = decodeEntities(value).replace(/<[^>]*>/g, " ");
-  const withoutControlCharacters = Array.from(withoutMarkup).filter(isAllowedTextCharacter).join("");
+  const withoutControlCharacters = Array.from(withoutMarkup)
+    .filter(isAllowedTextCharacter)
+    .join("");
   return withoutControlCharacters.replace(/\s+/g, " ").trim().slice(0, maxLength);
 }
 

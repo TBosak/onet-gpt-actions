@@ -1,0 +1,2193 @@
+[
+  {
+    "name": "validateCareerOneStopLocation",
+    "description": "Validate a city/state, county/state, two-letter state, ZIP code, or US. Call before location-dependent job, wage, training, or support searches. Send only de-identified, bounded occupational criteria; never raw resumes or direct identifiers. Results are informational evidence, not automated hiring decisions.",
+    "provider": "career",
+    "method": "GET",
+    "path": "/v1/location/{userId}/{location}",
+    "query": ["enableMetaData"],
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "location": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "City/state, county/state, state, ZIP code, or US where supported."
+        },
+        "enableMetaData": {
+          "type": "boolean",
+          "default": true
+        }
+      },
+      "required": ["location"],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "getCareerOneStopLaborMarketInformation",
+    "description": "Get outlook, typical training, and available pay summaries for an O*NET occupation. Send only de-identified, bounded occupational criteria; never raw resumes or direct identifiers. Results are informational evidence, not automated hiring decisions.",
+    "provider": "career",
+    "method": "GET",
+    "path": "/v1/lmi/{userId}/{onetCode}/{location}",
+    "query": [],
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "onetCode": {
+          "type": "string",
+          "maxLength": 200,
+          "pattern": "^\\d{2}-\\d{4}\\.\\d{2}$"
+        },
+        "location": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "City/state, county/state, state, ZIP code, or US where supported."
+        }
+      },
+      "required": ["onetCode", "location"],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "listCareerOneStopTrainingPrograms",
+    "description": "Search training programs by occupation code or bounded keyword and validated location. Use 0 for unused filter path segments. Send only de-identified, bounded occupational criteria; never raw resumes or direct identifiers. Results are informational evidence, not automated hiring decisions.",
+    "provider": "career",
+    "method": "GET",
+    "path": "/v2/training/programs/{userId}/{keyword}/{location}/{radius}/{programLength}/{school}/{programName}/{programFormat}/{occupation}/{filterBySource}/{area}/{sortColumns}/{sortDirection}/{startRecord}/{limitRecord}",
+    "query": ["enableMetaData"],
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "keyword": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Bounded job/training/credential keyword or O*NET code. Never send raw resume text."
+        },
+        "location": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "City/state, county/state, state, ZIP code, or US where supported."
+        },
+        "radius": {
+          "type": "integer",
+          "default": 25,
+          "minimum": 1,
+          "maximum": 100
+        },
+        "programLength": {
+          "type": "string",
+          "default": "0",
+          "maxLength": 100
+        },
+        "school": {
+          "type": "string",
+          "default": "0",
+          "maxLength": 100
+        },
+        "programName": {
+          "type": "string",
+          "default": "0",
+          "maxLength": 100
+        },
+        "programFormat": {
+          "type": "string",
+          "default": "0",
+          "maxLength": 100
+        },
+        "occupation": {
+          "type": "string",
+          "default": "0",
+          "maxLength": 100
+        },
+        "filterBySource": {
+          "type": "string",
+          "default": "0",
+          "enum": ["0", "Y", "N"],
+          "maxLength": 200
+        },
+        "area": {
+          "type": "string",
+          "default": "0",
+          "maxLength": 100
+        },
+        "sortColumns": {
+          "type": "string",
+          "default": "0",
+          "enum": ["0", "Program", "Provider", "DegreeCredential", "Location"],
+          "maxLength": 200
+        },
+        "sortDirection": {
+          "type": "string",
+          "default": "0",
+          "enum": ["0", "ASC", "DESC"],
+          "maxLength": 200
+        },
+        "startRecord": {
+          "type": "integer",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "limitRecord": {
+          "type": "integer",
+          "default": 10,
+          "minimum": 1,
+          "maximum": 25
+        },
+        "enableMetaData": {
+          "type": "boolean",
+          "default": true
+        }
+      },
+      "required": [
+        "keyword",
+        "location",
+        "radius",
+        "programLength",
+        "school",
+        "programName",
+        "programFormat",
+        "occupation",
+        "filterBySource",
+        "area",
+        "sortColumns",
+        "sortDirection",
+        "startRecord",
+        "limitRecord"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "getCareerOneStopTrainingProgramDetails",
+    "description": "Get training-program details. Send only de-identified, bounded occupational criteria; never raw resumes or direct identifiers. Results are informational evidence, not automated hiring decisions.",
+    "provider": "career",
+    "method": "GET",
+    "path": "/v2/training/program/{userId}/{detailId}",
+    "query": ["enableMetaData"],
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "detailId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Training-program detail ID."
+        },
+        "enableMetaData": {
+          "type": "boolean",
+          "default": true
+        }
+      },
+      "required": ["detailId"],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "listCareerOneStopLicenses",
+    "description": "Search licenses by O*NET code or keyword and state, US, or 0. Send only de-identified, bounded occupational criteria; never raw resumes or direct identifiers. Results are informational evidence, not automated hiring decisions.",
+    "provider": "career",
+    "method": "GET",
+    "path": "/v1/license/{userId}/{keyword}/{location}/{sortColumns}/{sortDirections}/{startRecord}/{limitRecord}",
+    "query": [],
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "keyword": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Bounded job/training/credential keyword or O*NET code. Never send raw resume text."
+        },
+        "location": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2,
+          "description": "Two-letter state, US, or 0."
+        },
+        "sortColumns": {
+          "type": "string",
+          "default": "0",
+          "enum": ["0", "Title", "Agency", "State"],
+          "maxLength": 200
+        },
+        "sortDirections": {
+          "type": "string",
+          "default": "0",
+          "enum": ["0", "ASC", "DESC"],
+          "maxLength": 200
+        },
+        "startRecord": {
+          "type": "integer",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "limitRecord": {
+          "type": "integer",
+          "default": 10,
+          "minimum": 1,
+          "maximum": 25
+        }
+      },
+      "required": [
+        "keyword",
+        "location",
+        "sortColumns",
+        "sortDirections",
+        "startRecord",
+        "limitRecord"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "listCareerOneStopCertifications",
+    "description": "Search certifications by O*NET code or bounded keyword. Use 0 for unused filters. Send only de-identified, bounded occupational criteria; never raw resumes or direct identifiers. Results are informational evidence, not automated hiring decisions.",
+    "provider": "career",
+    "method": "GET",
+    "path": "/v1/certificationfinder/{userId}/{keyword}/{directFlag}/{industry}/{certType}/{organization}/{occupation}/{agency}/{sortColumn}/{sortDirections}/{startRecord}/{limitRecord}",
+    "query": [],
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "keyword": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Bounded job/training/credential keyword or O*NET code. Never send raw resume text."
+        },
+        "directFlag": {
+          "type": "string",
+          "default": "0",
+          "enum": ["0", "D", "I"],
+          "maxLength": 200
+        },
+        "industry": {
+          "type": "string",
+          "default": "0",
+          "maxLength": 100
+        },
+        "certType": {
+          "type": "string",
+          "default": "0",
+          "maxLength": 100
+        },
+        "organization": {
+          "type": "string",
+          "default": "0",
+          "maxLength": 100
+        },
+        "occupation": {
+          "type": "string",
+          "default": "0",
+          "maxLength": 100
+        },
+        "agency": {
+          "type": "string",
+          "default": "0",
+          "maxLength": 100
+        },
+        "sortColumn": {
+          "type": "string",
+          "default": "0",
+          "enum": ["0", "Name", "Organization", "TypeOrder"],
+          "maxLength": 200
+        },
+        "sortDirections": {
+          "type": "string",
+          "default": "0",
+          "enum": ["0", "ASC", "DESC"],
+          "maxLength": 200
+        },
+        "startRecord": {
+          "type": "integer",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "limitRecord": {
+          "type": "integer",
+          "default": 10,
+          "minimum": 1,
+          "maximum": 25
+        }
+      },
+      "required": [
+        "keyword",
+        "directFlag",
+        "industry",
+        "certType",
+        "organization",
+        "occupation",
+        "agency",
+        "sortColumn",
+        "sortDirections",
+        "startRecord",
+        "limitRecord"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "getCareerOneStopCertificationDetails",
+    "description": "Get certification details. Send only de-identified, bounded occupational criteria; never raw resumes or direct identifiers. Results are informational evidence, not automated hiring decisions.",
+    "provider": "career",
+    "method": "GET",
+    "path": "/v1/certificationfinder/{userId}/{certId}",
+    "query": [],
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "certId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Certification ID."
+        }
+      },
+      "required": ["certId"],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "listCareerOneStopAmericanJobCenters",
+    "description": "Find nearby American Job Centers. Use 0 for unused service filters. Send only de-identified, bounded occupational criteria; never raw resumes or direct identifiers. Results are informational evidence, not automated hiring decisions.",
+    "provider": "career",
+    "method": "GET",
+    "path": "/v1/ajcfinder/{userId}/{location}/{radius}/{centerType}/{youthServices}/{workersServices}/{businessServices}/{sortColumns}/{sortDirections}/{startRecord}/{limitRecord}",
+    "query": [],
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "location": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "City/state, county/state, state, ZIP code, or US where supported."
+        },
+        "radius": {
+          "type": "integer",
+          "default": 25,
+          "minimum": 1,
+          "maximum": 100
+        },
+        "centerType": {
+          "type": "string",
+          "default": "0",
+          "maxLength": 50
+        },
+        "youthServices": {
+          "type": "string",
+          "default": "0",
+          "maxLength": 50
+        },
+        "workersServices": {
+          "type": "string",
+          "default": "0",
+          "maxLength": 50
+        },
+        "businessServices": {
+          "type": "string",
+          "default": "0",
+          "maxLength": 50
+        },
+        "sortColumns": {
+          "type": "string",
+          "default": "Distance",
+          "enum": ["0", "Location", "Distance", "Name"],
+          "maxLength": 200
+        },
+        "sortDirections": {
+          "type": "string",
+          "default": "ASC",
+          "enum": ["0", "ASC", "DESC"],
+          "maxLength": 200
+        },
+        "startRecord": {
+          "type": "integer",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "limitRecord": {
+          "type": "integer",
+          "default": 10,
+          "minimum": 1,
+          "maximum": 25
+        }
+      },
+      "required": [
+        "location",
+        "radius",
+        "centerType",
+        "youthServices",
+        "workersServices",
+        "businessServices",
+        "sortColumns",
+        "sortDirections",
+        "startRecord",
+        "limitRecord"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "listCareerOneStopReentryPrograms",
+    "description": "Use only when the participant or authorized EDGE specialist identifies a justice-impacted support need. Never infer justice involvement. Send only de-identified, bounded occupational criteria; never raw resumes or direct identifiers. Results are informational evidence, not automated hiring decisions.",
+    "provider": "career",
+    "method": "GET",
+    "path": "/v1/reentryprogramfinder/{userId}/{location}/{radius}/{sortColumns}/{sortDirections}/{startRecord}/{limitRecord}",
+    "query": ["enableMetaData"],
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "location": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "City/state, county/state, state, ZIP code, or US where supported."
+        },
+        "radius": {
+          "type": "integer",
+          "default": 25,
+          "minimum": 1,
+          "maximum": 100
+        },
+        "sortColumns": {
+          "type": "string",
+          "default": "Distance",
+          "enum": ["0", "Distance", "Location", "NAME"],
+          "maxLength": 200
+        },
+        "sortDirections": {
+          "type": "string",
+          "default": "ASC",
+          "enum": ["0", "ASC", "DESC"],
+          "maxLength": 200
+        },
+        "startRecord": {
+          "type": "integer",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "limitRecord": {
+          "type": "integer",
+          "default": 10,
+          "minimum": 1,
+          "maximum": 25
+        },
+        "enableMetaData": {
+          "type": "boolean",
+          "default": true
+        }
+      },
+      "required": [
+        "location",
+        "radius",
+        "sortColumns",
+        "sortDirections",
+        "startRecord",
+        "limitRecord"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "getCareerOneStopSalaryDetails",
+    "description": "Get wage percentiles for one occupation and location. Send only de-identified, bounded occupational criteria; never raw resumes or direct identifiers. Results are informational evidence, not automated hiring decisions.",
+    "provider": "career",
+    "method": "GET",
+    "path": "/v1/comparesalaries/{userId}/wage",
+    "query": ["keyword", "location", "enableMetaData"],
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "keyword": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "O*NET code or occupation title."
+        },
+        "location": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "City/state, state, ZIP code, US, or 0."
+        },
+        "enableMetaData": {
+          "type": "boolean",
+          "default": true
+        }
+      },
+      "required": ["keyword", "location"],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "listCareerOneStopStateResources",
+    "description": "Retrieve state resources for an explicitly selected audience. Use Justice-Impacted only when that need is identified; never infer it. Send only de-identified, bounded occupational criteria; never raw resumes or direct identifiers. Results are informational evidence, not automated hiring decisions.",
+    "provider": "career",
+    "method": "GET",
+    "path": "/v1/stateresources/{userId}/{state}/{audience}/{startRecord}/{limitRecord}",
+    "query": [],
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "state": {
+          "type": "string",
+          "maxLength": 2,
+          "pattern": "^[A-Za-z]{2}$"
+        },
+        "audience": {
+          "type": "string",
+          "enum": [
+            "Business",
+            "Justice-Impacted",
+            "Unemployment",
+            "Veterans",
+            "CareerOneStop",
+            "GetMyFuture"
+          ],
+          "maxLength": 200
+        },
+        "startRecord": {
+          "type": "integer",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "limitRecord": {
+          "type": "integer",
+          "default": 10,
+          "minimum": 1,
+          "maximum": 25
+        }
+      },
+      "required": ["state", "audience", "startRecord", "limitRecord"],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "getCareerOneStopLicenseDetails",
+    "description": "Retrieve requirements and issuing-agency details for one license returned by the license search. Send only de-identified, bounded occupational criteria; never raw resumes or direct identifiers. Results are informational evidence, not automated hiring decisions.",
+    "provider": "career",
+    "method": "GET",
+    "path": "/v1/license/{userId}/{licenseId}",
+    "query": [],
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "licenseId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "License ID returned by listCareerOneStopLicenses."
+        }
+      },
+      "required": ["licenseId"],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "getCareerOneStopAmericanJobCenterDetails",
+    "description": "Retrieve contact information and available service categories for one center returned by the AJC search. Send only de-identified, bounded occupational criteria; never raw resumes or direct identifiers. Results are informational evidence, not automated hiring decisions.",
+    "provider": "career",
+    "method": "GET",
+    "path": "/v1/ajcfinder/{userId}/{jobCenterId}",
+    "query": [],
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "jobCenterId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 50,
+          "description": "Center ID returned by listCareerOneStopAmericanJobCenters."
+        }
+      },
+      "required": ["jobCenterId"],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "listCareerOneStopTrainingProviders",
+    "description": "Search schools and training providers by bounded keyword and validated location. Use 0 for unused filters. Send only de-identified, bounded occupational criteria; never raw resumes or direct identifiers. Results are informational evidence, not automated hiring decisions.",
+    "provider": "career",
+    "method": "GET",
+    "path": "/v2/training/providers/{userId}/{keyword}/{location}/{radius}/{filterBySource}/{sortColumns}/{sortDirection}/{startRecord}/{limitRecord}",
+    "query": ["enableMetaData"],
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "keyword": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Bounded provider, program, occupation, or training keyword; use 0 for no keyword."
+        },
+        "location": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Validated city/state, county/state, state, ZIP, or US where supported."
+        },
+        "radius": {
+          "type": "integer",
+          "default": 25,
+          "minimum": 1,
+          "maximum": 100
+        },
+        "filterBySource": {
+          "type": "string",
+          "default": "0",
+          "enum": ["0", "Y", "N"],
+          "maxLength": 200
+        },
+        "sortColumns": {
+          "type": "string",
+          "default": "0",
+          "enum": ["0", "Provider", "Location"],
+          "maxLength": 200
+        },
+        "sortDirection": {
+          "type": "string",
+          "default": "0",
+          "enum": ["0", "ASC", "DESC"],
+          "maxLength": 200
+        },
+        "startRecord": {
+          "type": "integer",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "limitRecord": {
+          "type": "integer",
+          "default": 10,
+          "minimum": 1,
+          "maximum": 25
+        },
+        "enableMetaData": {
+          "type": "boolean",
+          "default": true
+        }
+      },
+      "required": [
+        "keyword",
+        "location",
+        "radius",
+        "filterBySource",
+        "sortColumns",
+        "sortDirection",
+        "startRecord",
+        "limitRecord"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "getCareerOneStopTrainingProviderDetails",
+    "description": "Retrieve school description, admissions, application, financial-aid, and net-price links for one provider. Send only de-identified, bounded occupational criteria; never raw resumes or direct identifiers. Results are informational evidence, not automated hiring decisions.",
+    "provider": "career",
+    "method": "GET",
+    "path": "/v2/training/provider/{userId}/{detailID}",
+    "query": ["enableMetaData"],
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "detailID": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Provider detail ID returned by listCareerOneStopTrainingProviders."
+        },
+        "enableMetaData": {
+          "type": "boolean",
+          "default": true
+        }
+      },
+      "required": ["detailID"],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "listCareerOneStopApprenticeshipOffices",
+    "description": "Find federal or state apprenticeship-office contacts near a validated location. This returns offices and contacts, not current apprenticeship vacancies. Send only de-identified, bounded occupational criteria; never raw resumes or direct identifiers. Results are informational evidence, not automated hiring decisions.",
+    "provider": "career",
+    "method": "GET",
+    "path": "/v1/apprenticeshipfinder/{userId}/{location}/{radius}",
+    "query": [],
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "location": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Validated city/state, state, or ZIP."
+        },
+        "radius": {
+          "type": "integer",
+          "default": 25,
+          "minimum": 1,
+          "maximum": 100
+        }
+      },
+      "required": ["location", "radius"],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "listCareerOneStopProfessionalAssociations",
+    "description": "Find associations by bounded keyword, O*NET code, or industry. Use 0 for unused filters. Returned career-center links may help with occupation-specific resources. Send only de-identified, bounded occupational criteria; never raw resumes or direct identifiers. Results are informational evidence, not automated hiring decisions.",
+    "provider": "career",
+    "method": "GET",
+    "path": "/v1/professionalassociation/{userId}/{keyword}/{industry}/{occupation}/{sortColumn}/{sortDirections}/{startRecord}/{limitRecord}",
+    "query": [],
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "keyword": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Bounded keyword or O*NET code; use 0 when filtering only by industry or occupation."
+        },
+        "industry": {
+          "type": "string",
+          "default": "0",
+          "maxLength": 100
+        },
+        "occupation": {
+          "type": "string",
+          "default": "0",
+          "maxLength": 100
+        },
+        "sortColumn": {
+          "type": "string",
+          "default": "0",
+          "enum": ["0", "Title", "CAREER_CENTER_YN"],
+          "maxLength": 200
+        },
+        "sortDirections": {
+          "type": "string",
+          "default": "0",
+          "enum": ["0", "ASC", "DESC"],
+          "maxLength": 200
+        },
+        "startRecord": {
+          "type": "integer",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "limitRecord": {
+          "type": "integer",
+          "default": 10,
+          "minimum": 1,
+          "maximum": 25
+        }
+      },
+      "required": [
+        "keyword",
+        "industry",
+        "occupation",
+        "sortColumn",
+        "sortDirections",
+        "startRecord",
+        "limitRecord"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "listCareerOneStopUnemploymentRates",
+    "description": "Retrieve current provider-supplied unemployment counts and rates for county, MSA, or state areas. Use as labor-market context, not as an individual suitability measure. Send only de-identified, bounded occupational criteria; never raw resumes or direct identifiers. Results are informational evidence, not automated hiring decisions.",
+    "provider": "career",
+    "method": "GET",
+    "path": "/v1/unemployment/{userId}/{location}/{unemploymentType}",
+    "query": [],
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "location": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2,
+          "description": "Two-letter state or 0 for all states."
+        },
+        "unemploymentType": {
+          "type": "string",
+          "enum": ["county", "MSA", "state"],
+          "maxLength": 200
+        }
+      },
+      "required": ["location", "unemploymentType"],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "getCareerOneStopUnemploymentInsuranceSites",
+    "description": "Retrieve official unemployment-insurance website links for one state. Send only de-identified, bounded occupational criteria; never raw resumes or direct identifiers. Results are informational evidence, not automated hiring decisions.",
+    "provider": "career",
+    "method": "GET",
+    "path": "/v1/unemployment/{userId}/{state}",
+    "query": [],
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "state": {
+          "type": "string",
+          "maxLength": 2,
+          "pattern": "^[A-Za-z]{2}$"
+        }
+      },
+      "required": ["state"],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "searchOccupations",
+    "description": "Search occupations by title, description, tasks, skills, and technologies. Send only de-identified, bounded occupational criteria; never raw resumes or direct identifiers. Results are informational evidence, not automated hiring decisions.",
+    "provider": "worker",
+    "method": "GET",
+    "path": "/v1/occupations/search",
+    "query": ["q", "limit"],
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "q": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "limit": {
+          "type": "integer",
+          "default": 10,
+          "minimum": 1,
+          "maximum": 25
+        }
+      },
+      "required": ["q"],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "getOccupationProfile",
+    "description": "Get a complete transformed occupation profile.",
+    "provider": "worker",
+    "method": "GET",
+    "path": "/v1/occupations/{code}",
+    "query": [],
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "maxLength": 200,
+          "pattern": "^\\d{2}-\\d{4}\\.\\d{2}$"
+        }
+      },
+      "required": ["code"],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "compareOccupations",
+    "description": "Compare two to five occupation profiles.",
+    "provider": "worker",
+    "method": "POST",
+    "path": "/v1/occupations/compare",
+    "query": [],
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "codes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 200,
+            "pattern": "^\\d{2}-\\d{4}\\.\\d{2}$"
+          },
+          "minItems": 2,
+          "maxItems": 5
+        }
+      },
+      "required": ["codes"],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "rankOccupations",
+    "description": "Rank occupations by weighted O*NET skill or interest elements. Send only de-identified, bounded occupational criteria; never raw resumes or direct identifiers. Results are informational evidence, not automated hiring decisions.",
+    "provider": "worker",
+    "method": "POST",
+    "path": "/v1/occupations/rank",
+    "query": [],
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "criteria": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "elementId": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "weight": {
+                "type": "number",
+                "maximum": 100
+              }
+            },
+            "required": ["elementId", "weight"],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 20
+        },
+        "jobZones": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "maxItems": 5
+        },
+        "limit": {
+          "type": "integer",
+          "default": 10,
+          "minimum": 1,
+          "maximum": 25
+        }
+      },
+      "required": ["criteria"],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "findRelatedOccupations",
+    "description": "Find primary and supplemental related occupations.",
+    "provider": "worker",
+    "method": "GET",
+    "path": "/v1/occupations/{code}/related",
+    "query": ["limit"],
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "maxLength": 200,
+          "pattern": "^\\d{2}-\\d{4}\\.\\d{2}$"
+        },
+        "limit": {
+          "type": "integer",
+          "default": 10,
+          "minimum": 1,
+          "maximum": 25
+        }
+      },
+      "required": ["code"],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "browseOccupations",
+    "description": "Browse occupations with structured filters. Send only de-identified, bounded occupational criteria; never raw resumes or direct identifiers. Results are informational evidence, not automated hiring decisions.",
+    "provider": "worker",
+    "method": "GET",
+    "path": "/v1/occupations",
+    "query": ["jobZone", "jobFamily", "brightOutlook", "stem", "after", "limit"],
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "jobZone": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "jobFamily": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "brightOutlook": {
+          "type": "boolean"
+        },
+        "stem": {
+          "type": "boolean"
+        },
+        "after": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "limit": {
+          "type": "integer",
+          "default": 20,
+          "minimum": 1,
+          "maximum": 50
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "searchSkills",
+    "description": "Search normalized O*NET skill elements. Send only de-identified, bounded occupational criteria; never raw resumes or direct identifiers. Results are informational evidence, not automated hiring decisions.",
+    "provider": "worker",
+    "method": "GET",
+    "path": "/v1/skills/search",
+    "query": ["q", "limit"],
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "q": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "limit": {
+          "type": "integer",
+          "default": 10,
+          "minimum": 1,
+          "maximum": 25
+        }
+      },
+      "required": ["q"],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "searchTechnologies",
+    "description": "Search hot and in-demand technologies. Send only de-identified, bounded occupational criteria; never raw resumes or direct identifiers. Results are informational evidence, not automated hiring decisions.",
+    "provider": "worker",
+    "method": "GET",
+    "path": "/v1/technologies/search",
+    "query": ["q", "limit"],
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "q": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "limit": {
+          "type": "integer",
+          "default": 10,
+          "minimum": 1,
+          "maximum": 25
+        }
+      },
+      "required": ["q"],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "getDataVersion",
+    "description": "Get API, schema, and active O*NET dataset status.",
+    "provider": "worker",
+    "method": "GET",
+    "path": "/v1/meta/version",
+    "query": [],
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "getInterestProfilerForm",
+    "description": "Get the canonical 30-item English Mini Interest Profiler form.",
+    "provider": "worker",
+    "method": "GET",
+    "path": "/v1/interest-profiler/form",
+    "query": [],
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "scoreInterestProfile",
+    "description": "Score all 30 answers and locally match occupations.",
+    "provider": "worker",
+    "method": "POST",
+    "path": "/v1/interest-profiler/score",
+    "query": [],
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "formId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "formVersion": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "answers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "index": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 30
+              },
+              "value": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5
+              }
+            },
+            "required": ["index", "value"],
+            "additionalProperties": false
+          },
+          "minItems": 30,
+          "maxItems": 30
+        },
+        "filters": {
+          "type": "object",
+          "properties": {
+            "jobZones": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5
+              },
+              "maxItems": 5
+            },
+            "brightOutlookOnly": {
+              "type": "boolean",
+              "default": false
+            },
+            "stemOnly": {
+              "type": "boolean",
+              "default": false
+            },
+            "limit": {
+              "type": "integer",
+              "default": 20,
+              "minimum": 1,
+              "maximum": 20
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "required": ["formId", "formVersion", "answers"],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "saveInterestProfile",
+    "description": "Explicitly opt in to saving a scored profile without raw answers. Requires explicit user confirmation before calling.",
+    "provider": "worker",
+    "method": "POST",
+    "path": "/v1/interest-profiler/profiles",
+    "query": [],
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "formId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "formVersion": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "scoringVersion": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "matchingVersion": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "matchedDatasetVersion": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "scores": {
+          "type": "object",
+          "properties": {
+            "raw": {
+              "type": "object",
+              "properties": {
+                "realistic": {
+                  "type": "number"
+                },
+                "investigative": {
+                  "type": "number"
+                },
+                "artistic": {
+                  "type": "number"
+                },
+                "social": {
+                  "type": "number"
+                },
+                "enterprising": {
+                  "type": "number"
+                },
+                "conventional": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "realistic",
+                "investigative",
+                "artistic",
+                "social",
+                "enterprising",
+                "conventional"
+              ],
+              "additionalProperties": false
+            },
+            "normalized": {
+              "type": "object",
+              "properties": {
+                "realistic": {
+                  "type": "number"
+                },
+                "investigative": {
+                  "type": "number"
+                },
+                "artistic": {
+                  "type": "number"
+                },
+                "social": {
+                  "type": "number"
+                },
+                "enterprising": {
+                  "type": "number"
+                },
+                "conventional": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "realistic",
+                "investigative",
+                "artistic",
+                "social",
+                "enterprising",
+                "conventional"
+              ],
+              "additionalProperties": false
+            },
+            "highPointOrder": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "realistic",
+                  "investigative",
+                  "artistic",
+                  "social",
+                  "enterprising",
+                  "conventional"
+                ],
+                "maxLength": 200
+              },
+              "minItems": 6,
+              "maxItems": 6,
+              "uniqueItems": true
+            },
+            "validForMatching": {
+              "type": "boolean"
+            }
+          },
+          "required": ["raw", "normalized", "highPointOrder", "validForMatching"],
+          "additionalProperties": false
+        },
+        "preferences": {
+          "type": "object",
+          "properties": {
+            "jobZones": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5
+              },
+              "maxItems": 5
+            },
+            "brightOutlookOnly": {
+              "type": "boolean",
+              "default": false
+            },
+            "stemOnly": {
+              "type": "boolean",
+              "default": false
+            },
+            "limit": {
+              "type": "integer",
+              "default": 20,
+              "minimum": 1,
+              "maximum": 20
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "expiresAt": {
+          "type": ["string", "null"],
+          "maxLength": 100
+        },
+        "confirm": {
+          "type": "boolean",
+          "const": true,
+          "description": "True only after explicit participant/user authorization for this exact operation."
+        }
+      },
+      "required": [
+        "formId",
+        "formVersion",
+        "scoringVersion",
+        "matchingVersion",
+        "matchedDatasetVersion",
+        "scores",
+        "confirm"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "loadInterestProfile",
+    "description": "Load a saved profile and optionally rematch it. Updates the last-access timestamp. Recovery tokens are sensitive.",
+    "provider": "worker",
+    "method": "POST",
+    "path": "/v1/interest-profiler/profiles/load",
+    "query": [],
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "recoveryToken": {
+          "type": "string",
+          "minLength": 40,
+          "maxLength": 100
+        },
+        "matchAgainst": {
+          "type": "string",
+          "default": "recorded",
+          "enum": ["recorded", "current"],
+          "maxLength": 200
+        },
+        "filters": {
+          "type": "object",
+          "properties": {
+            "jobZones": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5
+              },
+              "maxItems": 5
+            },
+            "brightOutlookOnly": {
+              "type": "boolean",
+              "default": false
+            },
+            "stemOnly": {
+              "type": "boolean",
+              "default": false
+            },
+            "limit": {
+              "type": "integer",
+              "default": 20,
+              "minimum": 1,
+              "maximum": 20
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "required": ["recoveryToken"],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "deleteInterestProfile",
+    "description": "Revoke or permanently delete a saved profile. Requires explicit user confirmation before calling.",
+    "provider": "worker",
+    "method": "POST",
+    "path": "/v1/interest-profiler/profiles/delete",
+    "query": [],
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "recoveryToken": {
+          "type": "string",
+          "minLength": 40,
+          "maxLength": 100
+        },
+        "mode": {
+          "type": "string",
+          "default": "delete",
+          "enum": ["delete", "revoke"],
+          "maxLength": 200
+        },
+        "confirm": {
+          "type": "boolean",
+          "const": true,
+          "description": "True only after explicit participant/user authorization for this exact operation."
+        }
+      },
+      "required": ["recoveryToken", "confirm"],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "findJobsForParticipant",
+    "description": "Find jobs using a temporary structured profile and bounded job criteria. The Worker sends only bounded O*NET codes or minimal keywords, location, radius, and provider filters to CareerOneStop. Send only de-identified, bounded occupational criteria; never raw resumes or direct identifiers. Results are informational evidence, not automated hiring decisions.",
+    "provider": "worker",
+    "method": "POST",
+    "path": "/v1/edge/jobs/search",
+    "query": [],
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "resumeProfile": {
+          "type": "object",
+          "properties": {
+            "skills": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 100
+              },
+              "maxItems": 50
+            },
+            "experienceYears": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 70
+            },
+            "education": {
+              "type": "string",
+              "maxLength": 100
+            },
+            "credentials": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 100
+              },
+              "maxItems": 25
+            },
+            "targetOccupations": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "onetCode": {
+                    "type": "string",
+                    "maxLength": 200,
+                    "pattern": "^\\d{2}-\\d{4}\\.\\d{2}$"
+                  },
+                  "confidence": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                },
+                "required": ["onetCode", "confidence"],
+                "additionalProperties": false
+              },
+              "maxItems": 10
+            }
+          },
+          "required": ["skills", "experienceYears", "education", "targetOccupations"],
+          "description": "Temporary structured job-relevant profile only. Do not include names, contact data, raw resume text, street addresses, case data, or other identifiers.",
+          "additionalProperties": false
+        },
+        "location": {
+          "type": "object",
+          "properties": {
+            "postalCode": {
+              "type": "string",
+              "maxLength": 200,
+              "pattern": "^\\d{5}(?:-\\d{4})?$"
+            },
+            "city": {
+              "type": "string",
+              "maxLength": 100
+            },
+            "state": {
+              "type": "string",
+              "maxLength": 2,
+              "pattern": "^[A-Za-z]{2}$"
+            },
+            "radiusMiles": {
+              "type": "integer",
+              "default": 25,
+              "minimum": 1,
+              "maximum": 100
+            }
+          },
+          "required": ["radiusMiles"],
+          "description": "Use ZIP, city/state, or state only. Never send a street address.",
+          "additionalProperties": false
+        },
+        "preferences": {
+          "type": "object",
+          "properties": {
+            "postedWithinDays": {
+              "type": "integer",
+              "default": 30,
+              "minimum": 0,
+              "maximum": 90
+            },
+            "minimumHourlyPay": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 500
+            },
+            "employmentTypes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 40
+              },
+              "maxItems": 8
+            },
+            "shiftPreferences": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 40
+              },
+              "maxItems": 8
+            },
+            "transportationReliable": {
+              "type": "boolean"
+            },
+            "keywords": {
+              "type": "string",
+              "maxLength": 100
+            },
+            "limit": {
+              "type": "integer",
+              "default": 15,
+              "minimum": 1,
+              "maximum": 20
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "required": ["resumeProfile", "location", "preferences"],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "getJobMatchDetails",
+    "description": "Retrieve and analyze one CareerOneStop job listing. Send only de-identified, bounded occupational criteria; never raw resumes or direct identifiers. Results are informational evidence, not automated hiring decisions.",
+    "provider": "worker",
+    "method": "POST",
+    "path": "/v1/edge/jobs/details",
+    "query": [],
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "jobId": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "resumeProfile": {
+          "type": "object",
+          "properties": {
+            "skills": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 100
+              },
+              "maxItems": 50
+            },
+            "experienceYears": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 70
+            },
+            "education": {
+              "type": "string",
+              "maxLength": 100
+            },
+            "credentials": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 100
+              },
+              "maxItems": 25
+            },
+            "targetOccupations": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "onetCode": {
+                    "type": "string",
+                    "maxLength": 200,
+                    "pattern": "^\\d{2}-\\d{4}\\.\\d{2}$"
+                  },
+                  "confidence": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                },
+                "required": ["onetCode", "confidence"],
+                "additionalProperties": false
+              },
+              "maxItems": 10
+            }
+          },
+          "required": ["skills", "experienceYears", "education", "targetOccupations"],
+          "description": "Temporary structured job-relevant profile only. Do not include names, contact data, raw resume text, street addresses, case data, or other identifiers.",
+          "additionalProperties": false
+        },
+        "location": {
+          "type": "object",
+          "properties": {
+            "postalCode": {
+              "type": "string",
+              "maxLength": 200,
+              "pattern": "^\\d{5}(?:-\\d{4})?$"
+            },
+            "city": {
+              "type": "string",
+              "maxLength": 100
+            },
+            "state": {
+              "type": "string",
+              "maxLength": 2,
+              "pattern": "^[A-Za-z]{2}$"
+            },
+            "radiusMiles": {
+              "type": "integer",
+              "default": 25,
+              "minimum": 1,
+              "maximum": 100
+            }
+          },
+          "required": ["radiusMiles"],
+          "description": "Use ZIP, city/state, or state only. Never send a street address.",
+          "additionalProperties": false
+        },
+        "preferences": {
+          "type": "object",
+          "properties": {
+            "postedWithinDays": {
+              "type": "integer",
+              "default": 30,
+              "minimum": 0,
+              "maximum": 90
+            },
+            "minimumHourlyPay": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 500
+            },
+            "employmentTypes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 40
+              },
+              "maxItems": 8
+            },
+            "shiftPreferences": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 40
+              },
+              "maxItems": 8
+            },
+            "transportationReliable": {
+              "type": "boolean"
+            },
+            "keywords": {
+              "type": "string",
+              "maxLength": 100
+            },
+            "limit": {
+              "type": "integer",
+              "default": 15,
+              "minimum": 1,
+              "maximum": 20
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "required": ["jobId", "resumeProfile"],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "getLocalCareerOutlook",
+    "description": "Combine local occupation context with current CareerOneStop LMI. Send only de-identified, bounded occupational criteria; never raw resumes or direct identifiers. Results are informational evidence, not automated hiring decisions.",
+    "provider": "worker",
+    "method": "POST",
+    "path": "/v1/edge/career-outlook",
+    "query": [],
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "onetCode": {
+          "type": "string",
+          "maxLength": 200,
+          "pattern": "^\\d{2}-\\d{4}\\.\\d{2}$"
+        },
+        "location": {
+          "type": "object",
+          "properties": {
+            "postalCode": {
+              "type": "string",
+              "maxLength": 200,
+              "pattern": "^\\d{5}(?:-\\d{4})?$"
+            },
+            "city": {
+              "type": "string",
+              "maxLength": 100
+            },
+            "state": {
+              "type": "string",
+              "maxLength": 2,
+              "pattern": "^[A-Za-z]{2}$"
+            },
+            "radiusMiles": {
+              "type": "integer",
+              "default": 25,
+              "minimum": 1,
+              "maximum": 100
+            }
+          },
+          "required": ["radiusMiles"],
+          "description": "Use ZIP, city/state, or state only. Never send a street address.",
+          "additionalProperties": false
+        },
+        "includeSalary": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "required": ["onetCode", "location"],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "findTrainingOptions",
+    "description": "Find bounded nearby or online training options. Send only de-identified, bounded occupational criteria; never raw resumes or direct identifiers. Results are informational evidence, not automated hiring decisions.",
+    "provider": "worker",
+    "method": "POST",
+    "path": "/v1/edge/training",
+    "query": [],
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "onetCode": {
+          "type": "string",
+          "maxLength": 200,
+          "pattern": "^\\d{2}-\\d{4}\\.\\d{2}$"
+        },
+        "location": {
+          "type": "object",
+          "properties": {
+            "postalCode": {
+              "type": "string",
+              "maxLength": 200,
+              "pattern": "^\\d{5}(?:-\\d{4})?$"
+            },
+            "city": {
+              "type": "string",
+              "maxLength": 100
+            },
+            "state": {
+              "type": "string",
+              "maxLength": 2,
+              "pattern": "^[A-Za-z]{2}$"
+            },
+            "radiusMiles": {
+              "type": "integer",
+              "default": 25,
+              "minimum": 1,
+              "maximum": 100
+            }
+          },
+          "required": ["radiusMiles"],
+          "description": "Use ZIP, city/state, or state only. Never send a street address.",
+          "additionalProperties": false
+        },
+        "keyword": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "programLength": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "programFormat": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "limit": {
+          "type": "integer",
+          "default": 10,
+          "minimum": 1,
+          "maximum": 20
+        }
+      },
+      "required": ["onetCode", "location"],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "checkCareerRequirements",
+    "description": "Find occupational licenses and certifications for a state. Send only de-identified, bounded occupational criteria; never raw resumes or direct identifiers. Results are informational evidence, not automated hiring decisions.",
+    "provider": "worker",
+    "method": "POST",
+    "path": "/v1/edge/requirements",
+    "query": [],
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "onetCode": {
+          "type": "string",
+          "maxLength": 200,
+          "pattern": "^\\d{2}-\\d{4}\\.\\d{2}$"
+        },
+        "state": {
+          "type": "string",
+          "maxLength": 2,
+          "pattern": "^[A-Za-z]{2}$"
+        },
+        "limit": {
+          "type": "integer",
+          "default": 10,
+          "minimum": 1,
+          "maximum": 20
+        }
+      },
+      "required": ["onetCode", "state"],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "findEmploymentSupport",
+    "description": "Find American Job Centers and explicitly requested reentry or justice-impacted resources. Send only de-identified, bounded occupational criteria; never raw resumes or direct identifiers. Results are informational evidence, not automated hiring decisions.",
+    "provider": "worker",
+    "method": "POST",
+    "path": "/v1/edge/support",
+    "query": [],
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "categories": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "american-job-centers",
+              "reentry-programs",
+              "justice-impacted-state-resources"
+            ],
+            "maxLength": 200
+          },
+          "minItems": 1,
+          "maxItems": 3
+        },
+        "location": {
+          "type": "object",
+          "properties": {
+            "postalCode": {
+              "type": "string",
+              "maxLength": 200,
+              "pattern": "^\\d{5}(?:-\\d{4})?$"
+            },
+            "city": {
+              "type": "string",
+              "maxLength": 100
+            },
+            "state": {
+              "type": "string",
+              "maxLength": 2,
+              "pattern": "^[A-Za-z]{2}$"
+            },
+            "radiusMiles": {
+              "type": "integer",
+              "default": 25,
+              "minimum": 1,
+              "maximum": 100
+            }
+          },
+          "required": ["radiusMiles"],
+          "description": "Use ZIP, city/state, or state only. Never send a street address.",
+          "additionalProperties": false
+        },
+        "limit": {
+          "type": "integer",
+          "default": 10,
+          "minimum": 1,
+          "maximum": 20
+        }
+      },
+      "required": ["categories", "location"],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    }
+  }
+]
